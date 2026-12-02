@@ -1,23 +1,29 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>Lab 9 - IoT WebAR</title>
 
+  <!-- A-Frame -->
   <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
 
+  <!-- AR.js -->
   <script src="https://cdn.jsdelivr.net/npm/@ar-js-org/ar.js@3.4.7/aframe/build/aframe-ar.js"></script>
 
+  <!-- MQTT -->
   <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.3/dist/mqtt.min.js"></script>
 
   <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
+  <!-- Dashboard -->
   <div id="panel">
 
     <h3>IoT Sensor Dashboard</h3>
@@ -34,34 +40,44 @@
 
   </div>
 
-  <a-scene embedded
+  <!-- AR Scene -->
+  <a-scene
+    embedded
     vr-mode-ui="enabled: false"
     arjs="sourceType: webcam; debugUIEnabled: false;">
 
+    <!-- HIRO Marker -->
     <a-marker preset="hiro">
 
-      <a-box id="device"
-        position="0 0.3 0"
-        scale="0.6 0.6 0.6"
-        color="#888888">
+      <!-- Cube directly above marker centre -->
+      <a-box
+        id="device"
+        position="0 0.5 0"
+        scale="0.4 0.4 0.4"
+        color="#22aa55">
       </a-box>
 
-      <a-text id="label"
+      <!-- Text above cube -->
+      <a-text
+        id="label"
         value="Waiting"
         align="center"
         color="white"
         width="3"
-        position="0 0.65 0.4"
+        position="0 0.85 0"
         rotation="-90 0 0">
       </a-text>
 
     </a-marker>
 
+    <!-- Camera -->
     <a-entity camera></a-entity>
 
   </a-scene>
 
+  <!-- JavaScript -->
   <script src="app.js"></script>
 
 </body>
+
 </html>
